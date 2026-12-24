@@ -7,7 +7,7 @@ public class LC88MergeSortedArray {
     public static void main(String[] args) {
         int[] t = new int[]{1,4,8,0,0,0};
         int[] t1 = new int[]{2,3,9};
-        mergeOptima(t,3,t1,3);
+        mergeOptimaBest(t,3,t1,3);
         System.out.println(Arrays.toString(t));
     }
 
@@ -21,7 +21,6 @@ Output: [1,2,2,3,5,6]
     public static void merge(int[] nums1, int m, int[] nums2, int n) {
         int[] ans = new int[m+n];
         int i=0,j=0,k=0;
-
         while (i < m && j < n) {
             if (nums1[i] <= nums2[j]) {
                 ans[k++] = nums1[i];
@@ -31,14 +30,12 @@ Output: [1,2,2,3,5,6]
                 j++;
             }
         }
-
         while(i<m){
             ans[k++] = nums1[i++];
         }
         while(j<n){
             ans[k++] = nums2[j++];
         }
-
         for(int p=0;p<m+n;p++){
             nums1[p] = ans[p];
         }
